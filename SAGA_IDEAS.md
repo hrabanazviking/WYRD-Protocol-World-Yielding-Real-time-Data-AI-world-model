@@ -158,3 +158,18 @@ Default branch `development` at [`038aea105661`](https://github.com/hrabanazviki
 6. CircuitBreaker.__init__: reject nonfinite reset_timeout before storing it, preserving a meaningful elapsed-time transition; table-test infinity, NaN, zero and finite positive intervals.
 7. CircuitBreaker.stats: include outstanding admitted calls and an explicit half-open probe progress field so lifetime totals reconcile even during overlapping synthetic requests; take a snapshot with a blocked mock call then after its completion.
 8. CircuitBreaker.reset: report manual recovery transitions as distinct from timed or probe-confirmed recovery without erasing existing lifetime counts; compare an explicit reset and a successful fake probe under a controlled clock.
+
+## 2026-12-28
+
+Default branch `development` at [`898b25ac7c81`](https://github.com/hrabanazviking/WYRD-Protocol-World-Yielding-Real-time-Data-AI-world-model/tree/898b25ac7c8175b4028d5556b6986d48f0f38b64); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: src/wyrdforge/events/intake.py and hardening/normalization.py, cumulative proposal history.
+
+1. src/wyrdforge/events/intake.py EventIntake.record_change: specify duplicate provenance-record handling for replayed normalized event applications and test identical event-change requests versus separate valid changes.
+2. src/wyrdforge/events/intake.py apply_tactical_event: validate event-kind-specific field types before adding any fixture components, so malformed fields cannot leave partial state; test a harmless toy game event with missing required grade and compare unchanged world snapshot.
+3. src/wyrdforge/events/intake.py apply_tactical_event: use one staged provenance/world mutation transaction or explicit compensating result, so injected trace-write failure cannot present an unrecorded state change as success; use inert toy component update and mocked record failure.
+4. src/wyrdforge/events/intake.py apply_tactical_event: validate target_ids as a list of IDs rather than freely converting string into a list of characters; test synthetic string/list input and malformed-element rejection.
+5. src/wyrdforge/hardening/normalization.py is_valid_persona_id: explicitly handle non-string type before len/regex, making predicate consistently boolean; table-test int, bytes, None, and valid toy string.
+6. src/wyrdforge/hardening/normalization.py safe_persona_id: make unsupported input type handling explicit and symmetric with validation, avoiding obscure slice errors; table-test fabricated nontext input and valid UTF-8 string.
+
+Limitations: Fictional simulated world-state/data contracts only, no tactical advice or execution; previously proposed normalization collision/byte cap/emoji boundary excluded.
