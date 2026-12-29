@@ -173,3 +173,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: src/wyrdforge
 6. src/wyrdforge/hardening/normalization.py safe_persona_id: make unsupported input type handling explicit and symmetric with validation, avoiding obscure slice errors; table-test fabricated nontext input and valid UTF-8 string.
 
 Limitations: Fictional simulated world-state/data contracts only, no tactical advice or execution; previously proposed normalization collision/byte cap/emoji boundary excluded.
+
+## 2026-12-29
+
+Default branch `development` at [`6e1bacfadf90`](https://github.com/hrabanazviking/WYRD-Protocol-World-Yielding-Real-time-Data-AI-world-model/tree/6e1bacfadf90e6b9902b11d56d2202c86ad374d7); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: hardening/pool.py, circuit_breaker.py, state_io.py; cumulative proposal ledger; generic simulated data/service contracts only; persistence/backup.py.
+
+1. src/wyrdforge/hardening/pool.py BoundedThreadPool._worker_loop: define policy for a task raising a BaseException distinct from normal failures, preserving worker capacity or explicit depleted-worker status; test SystemExit in harmless dummy task.
+2. src/wyrdforge/hardening/circuit_breaker.py CircuitBreaker._on_success: track originating breaker epoch/state for each admitted call so earlier closed calls cannot count as half-open probes; test slow success arriving after unrelated trip.
+3. src/wyrdforge/hardening/state_io.py connect_state_db: close the newly opened connection if any pragma initialization fails, preserving descriptor limits. Mock a failed setup step and verify cleanup.
+4. src/wyrdforge/hardening/state_io.py connect_state_db: verify effective WAL mode/synchronous/foreign-key/busy-timeout readbacks and prevent conflicting extra pragmas from silently undoing common durability configuration. Test inert disposable database and unsupported journal configuration.
+5. src/wyrdforge/hardening/state_io.py quarantine_file: distinguish partially moved sidecars from complete quarantine with a recoverable manifest and retained original bytes; inject second-move fault on disposable files and verify no false successful result.
+6. src/wyrdforge/persistence/backup.py BackupManifest.from_dict: validate each store entry container and required field types before numeric conversion, rejecting bool/fractional metadata with BackupError. Table-test malformed and valid fictional manifests.
+7. src/wyrdforge/persistence/backup.py load_manifest: enforce exactly one entry per required store instead of only set equality, avoiding ambiguous lookup when duplicate names appear. Test duplicate, missing and valid manifests.
+8. src/wyrdforge/persistence/backup.py create_backup: build in a unique staging bundle with an explicit incomplete state, then publish manifest only after all checks, avoiding interference between concurrent or previously interrupted runs. Use synthetic copies and injected failure at second store.
+9. src/wyrdforge/persistence/backup.py _probe_db: use a properly escaped file URI so ordinary filenames containing URI reserved characters open intended fixture in read-only mode. Test filenames with spaces and question-mark characters on supported filesystem.
+10. src/wyrdforge/persistence/backup.py _check_store_names: validate that three normalized paths are distinct physical store targets before any backup or restore; test alias paths to one toy DB and three separate files.
+
+Limitations: No tactical/physical control analysis, execution, service or repository changes.
