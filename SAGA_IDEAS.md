@@ -192,3 +192,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: hardeni
 10. src/wyrdforge/persistence/backup.py _check_store_names: validate that three normalized paths are distinct physical store targets before any backup or restore; test alias paths to one toy DB and three separate files.
 
 Limitations: No tactical/physical control analysis, execution, service or repository changes.
+
+
+## 2026-12-30
+
+Default branch `development` at [`b62a2a84a0c0`](https://github.com/hrabanazviking/WYRD-Protocol-World-Yielding-Real-time-Data-AI-world-model/tree/b62a2a84a0c07dd50bf2e80bca128ac8be0ab25f); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source review: src/wyrdforge/services/attribution.py, src/wyrdforge/services/self_correction.py, src/wyrdforge/services/truth_calibrator.py; cumulative SAGA_IDEAS.md including Dec 29.
+
+1. **src/wyrdforge/services/self_correction.py _require_finite_confidence** — Reject bool explicitly, which otherwise passes numeric isinstance.
+   - Payoff: Avoid encoding true/false as confidence.
+   - Check: Table-test True, False, 0.9, NaN.
+2. **src/wyrdforge/services/self_correction.py _require_finite_confidence** — Distinguish out-of-range confidence input from legitimate post-step clamping.
+   - Payoff: Malformed prior confidence cannot silently become valid.
+   - Check: Test -0.1, 1.2 and boundary values.
+3. **src/wyrdforge/services/self_correction.py contradict; reconfirm** — Validate every supplied history entry and agreement between last entry and current confidence.
+   - Payoff: Preserve truthful provenance chain.
+   - Check: Synthetic NaN history, inconsistent ending, valid history.
+4. **src/wyrdforge/services/self_correction.py format_confidence_history** — Expose bounded recent history with retained count and initial confidence for long chains.
+   - Payoff: Avoid oversized prompts while keeping provenance visible.
+   - Check: Compare empty, short and 10,000-value synthetic histories.
+5. **src/wyrdforge/services/self_correction.py format_correction** — Define structured three-field receipt alongside text rendering, retaining exact values independently of quoting.
+   - Payoff: Consumers need not parse prose.
+   - Check: Inputs containing apostrophes/newlines round-trip.
+6. **src/wyrdforge/services/attribution.py observation_speaker** — Normalize leading/trailing whitespace through canonical ID validation while preserving original source evidence.
+   - Payoff: Avoid accidental identity mismatch.
+   - Check: Synthetic equivalent IDs and blank ID.
+7. **src/wyrdforge/services/attribution.py is_attributed_observation** — Return attribution level explicit speaker vs participant-only as supplemental receipt, not identical evidence strength.
+   - Payoff: Downstream readers preserve uncertainty about individual speaker.
+   - Check: Two synthetic observations with same text but different attribution basis.
+8. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Distinguish exact evidence quote/negated reference from asserted forbidden assumption with a labeled review category.
+   - Payoff: Reduce simplistic substring false positives.
+   - Check: Fictional negated assertion versus affirmative assertion.
+9. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Report a per-unknown coverage record rather than granting full uncertainty credit from one generic marker.
+   - Payoff: Multiple unknowns remain visible.
+   - Check: Two independent unknowns with only one acknowledged.
+10. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Include heuristic version and unresolved reasons in score receipt, without implying calibrated truth.
+   - Payoff: Comparable longitudinal evaluation.
+   - Check: Run same fictional fixture under two named heuristic versions.
+
+Coverage note: Sampled source only; proposals untested, no code executed.
+
