@@ -233,3 +233,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
 
 Coverage note: Sampled source only; proposals untested, no code executed.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`dd823fb3f1a6`](https://github.com/hrabanazviking/WYRD-Protocol-World-Yielding-Real-time-Data-AI-world-model/tree/dd823fb3f1a6a8932d2357bf90036aa415cc9459); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Add explicit normalized dimension aggregation documentation and separately expose raw categorical findings.
+   - Payoff: Makes heuristic results easier to interpret as diagnostics.
+   - Check: Compare raw score and displayed aggregate on synthetic case.
+2. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Compile per-case marker lists once and measure them separately from response evaluation for repeated variants.
+   - Payoff: Reduce repeated normalization in benchmark runs.
+   - Check: Compare labels and normalization-call count across variants.
+3. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Record duplicate and skipped blank assumption counts in diagnostics.
+   - Payoff: Make benchmark input quality visible.
+   - Check: Synthetic list with blanks and repeated strings.
+4. **src/wyrdforge/services/truth_calibrator.py TruthCalibrator.evaluate** — Use a dedicated outcome status for empty assistant response instead of treating absence as a normal textual answer.
+   - Payoff: Avoid false quality impression for failed model invocation.
+   - Check: Empty response and ordinary concise response fixtures.
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
