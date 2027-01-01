@@ -255,3 +255,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Empty response and ordinary concise response fixtures.
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`0a4e2d84718c`](https://github.com/hrabanazviking/WYRD-Protocol-World-Yielding-Real-time-Data-AI-world-model/tree/0a4e2d84718ceeb10ee553c71366fc5049b3e432); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **src/wyrdforge/models/memory.py ObservationPayload** — Observation temporal contract: Specify timezone handling for observed_at and retain explicit observation time separate from ingest metadata.
+   - Payoff: Avoids ambiguous ordering across timezones.
+   - Check: Round-trip equivalent UTC offsets and naive timestamp handling..
+2. **src/wyrdforge/models/memory.py ObservationPayload** — Normalized claim identity: Define optional local claim keys tied to observation record so repeated normalization can be traced without duplicate semantic IDs.
+   - Payoff: Supports reprocessing and comparison.
+   - Check: Same excerpt with reordered derived claims yields identifiable records..
+3. **src/wyrdforge/models/memory.py ObservationPayload** — Participant uniqueness diagnostics: Preserve original participant evidence but expose deduplicated participant set for display and counts.
+   - Payoff: Avoids overcounting repeated names.
+   - Check: Synthetic observation repeated participant and distinct participant..
+4. **src/wyrdforge/models/memory.py ObservationPayload** — Content status distinction: Add explicit absent-versus-empty excerpt status in import diagnostics rather than assuming no text means empty statement.
+   - Payoff: Preserves incomplete evidence.
+   - Check: Null, blank and nonempty synthetic observation payloads..
+5. **src/wyrdforge/models/memory.py CanonicalFactPayload** — Support list reconciliation: Deduplicate reference identities for support counts without discarding provenance or inventing independent evidence.
+   - Payoff: Prevents repeated record reference inflating visible support.
+   - Check: Duplicate and unique toy support IDs..
+6. **src/wyrdforge/models/memory.py CanonicalFactPayload** — Typed value compatibility: Introduce schema-level registry of value_type vocabulary and validation fixtures for conversions, keeping legacy string representation.
+   - Payoff: Prevents divergent consumers parsing numeric or boolean text inconsistently.
+   - Check: Synthetic string, numeric and unknown type cases..
+7. **src/wyrdforge/models/memory.py CanonicalFactPayload** — Supersession integrity receipt: Validate no self-reference and classify unavailable ancestor without rewriting older records.
+   - Payoff: Keeps revision lineage interpretable.
+   - Check: Toy chain with missing ancestor and valid chain..
+8. **src/wyrdforge/models/memory.py EpisodeSummaryPayload** — Turn range validation: Require nonnegative ordered start/end turn values and document inclusive/exclusive convention.
+   - Payoff: Avoids inconsistent retrieval windows.
+   - Check: Reversed, negative and single-turn fixtures..
+9. **src/wyrdforge/models/memory.py ContradictionPayload** — Resolution state consistency: Validate preferred record ID belongs to represented claim pair and distinguish resolved without selected preference as explicit policy.
+   - Payoff: Keeps disagreement state logically interpretable.
+   - Check: Toy two-claim resolved and unresolved fixtures..
+10. **src/wyrdforge/models/memory.py PolicyPayload** — Domain selector semantics: Define empty domain list meaning explicitly and preserve canonical domain vocabulary in diagnostics.
+   - Payoff: Avoids inconsistent policy filtering at consumer boundary.
+   - Check: Fixture empty, single and duplicate domain lists..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
